@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Love Interactive Quiz 💖</title>
+
+<style>
+body{
+    background: linear-gradient(to right,#ff758c,#ff7eb3);
+    font-family: Arial;
+    text-align:center;
+    color:white;
+}
+
+.box{
+    background:white;
+    color:black;
+    width:350px;
+    margin:40px auto;
+    padding:20px;
+    border-radius:20px;
+}
+
+input,select{
+    width:90%;
+    padding:8px;
+    margin:6px;
+    border-radius:10px;
+}
+
+button{
+    background:#ff4d6d;
+    color:white;
+    border:none;
+    padding:12px;
+    width:100%;
+    border-radius:12px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.progress{
+    background:#eee;
+    border-radius:10px;
+    height:10px;
+    margin:10px;
+}
+
+.bar{
+    background:#ff4d6d;
+    height:10px;
+    width:0%;
+    border-radius:10px;
+}
+
+.confetti{
+    position:fixed;
+    font-size:20px;
+    animation: fall 2s linear infinite;
+}
+
+@keyframes fall{
+    from{top:-20px;}
+    to{top:100vh;}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<div class="box" id="quiz">
+
+<h2>Love Quiz 💕</h2>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<input id="q1" placeholder="Pangalan ng asawa mo">
+
+<select id="q2">
+<option>Mahal na mahal ❤️</option>
+<option>Mahal</option>
+<option>Sobra sobra 😍</option>
+</select>
+
+<p>Gaano mo siya kamahal? (1-10)</p>
+<input type="range" min="1" max="10" id="q3" oninput="updateRate()">
+<p id="rateShow">5</p>
+
+<input id="q4" placeholder="Kung ipagpapalit mo siya, kanino?">
+
+<input id="q5" placeholder="Pinaka gusto mo sa kanya">
+
+<select id="q6">
+<option>Oo forever ❤️</option>
+<option>Yes na yes 😄</option>
+<option>Siyempre!</option>
+</select>
+
+<button onclick="submitQuiz()">Submit 💌</button>
+
+</div>
+
+<script>
+function updateRate(){
+    let v=document.getElementById("q3").value;
+    document.getElementById("rateShow").innerText=v;
+    document.getElementById("bar").style.width=(v*10)+"%";
+}
+
+function submitQuiz(){
+
+let a1=q1.value;
+let a2=q2.value;
+let a3=q3.value;
+let a4=q4.value;
+let a5=q5.value;
+let a6=q6.value;
+
+let score=parseInt(a3);
+if(a2.includes("Sobra")) score+=2;
+if(a6.includes("forever")) score+=2;
+
+localStorage.setItem("loveResult",
+JSON.stringify({a1,a2,a3,a4,a5,a6,score})
+);
+
+showResult();
+}
+
+function showResult(){
+
+let data=JSON.parse(localStorage.getItem("loveResult"));
+
+if(!data) return;
+
+document.getElementById("quiz").innerHTML=`
+<h2>Results 💖</h2>
+
+<b>Asawa:</b> ${data.a1}<br><br>
+<b>Mahal ba:</b> ${data.a2}<br><br>
+<b>Rating:</b> ${data.a3}/10<br><br>
+<b>Ipagpapalit sa:</b> ${data.a4}<br><br>
+<b>Pinaka gusto:</b> ${data.a5}<br><br>
+<b>Forever?</b> ${data.a6}<br><br>
+
+<h3>Love Score: ${data.score} ❤️</h3>
+`;
+
+if(data.score>=12){
+    makeConfetti();
+}
+}
+
+function makeConfetti(){
+    for(let i=0;i<30;i++){
+        let c=document.createElement("div");
+        c.innerHTML="🎉";
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        document.body.appendChild(c);
+    }
+}
+
+showResult();
+</script>
+
+</body>
+</html>
